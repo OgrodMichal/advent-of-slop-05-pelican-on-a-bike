@@ -1,32 +1,45 @@
-# My Advent of AI Slop entry
+# Pelican on a bike
 
-A template for [Advent of AI Slop](https://advent-of-slop.quesma.com): one small web page a day, 1 to 24 December
-2026, built with any AI tool and published on your own GitHub Pages. One copy of this template per day.
+Day 5 of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/5/): a QWOP-style game. A top-heavy pelican
+rides a fixed-gear bike through a city, one leg at a time, and falls off a lot.
 
-1. **Use this template** (the green button above) to make your own copy. Owner: you. Visibility: public. Name: the
-   one shown behind the day's door, such as `advent-of-slop-01-living-fishtank`.
-2. Switch on publishing, as below.
-3. Tell your coding agent what you want to build, and give it the instructions shown next to the day's idea.
+Play it: https://ogrodmichal.github.io/advent-of-slop-05-pelican-on-a-bike/
 
-## Publishing
+## How to play
 
-Every push to `main` publishes the page at `https://<you>.github.io/<repository>/`. GitHub needs it switched on
-once per repository:
+- `Q` and `W` push the left and the right pedal. The gear is fixed, so the leg whose key glows drives the bike and
+  the other one brakes.
+- `O` and `P` lean back and forward. Hard pedalling slides the pelican back into a wheelie; a bike that stands
+  still tips over.
+- `Space` restarts, `Esc` opens the menu, `1` `2` `3` switch the style while riding.
 
-- **Settings > Pages > Source: GitHub Actions**
-- or, with the GitHub CLI: `gh api -X POST "repos/{owner}/{repo}/pages" -f build_type=workflow`
+Four streets (a flat promenade, Old Town cobbles, ramps over canals, and an endless random one) and three ways of drawing the same ride:
+anime, multiverse comic and a spooky late-nineties cartoon. On a phone the four keys are buttons on the screen.
 
-If a "Publish" run failed before that, open it in the **Actions** tab and press **Re-run all jobs**.
+The pelican itself comes in three versions, after the "pelican riding a bicycle" test people give to language
+models: as a tiny model draws it (a few shapes that do not connect), as a mid-size one does (no handlebars, no
+knees) and as a frontier one does. The physics is the same for all three.
 
-## More
+## Sources
 
-Step by step, from no GitHub account at all: [how to start](https://advent-of-slop.quesma.com/start/).
+- Physics: [planck.js](https://github.com/piqnt/planck.js), a JavaScript port of Box2D (MIT licence).
+- No external pictures, sounds, fonts or data. Everything is drawn on a 2D canvas and the sounds are synthesised
+  with the Web Audio API.
 
-It is Vite and TypeScript with pnpm, and a workflow that publishes every push to `main`. What you build is yours
-to choose. Details for you and your agent: [AGENTS.md](AGENTS.md).
+## How it was made
+
+- Model: Claude Fable 5.2.
+- Agent: Claude Code, in one session: the physics were tuned against scripted riders run headless, the three
+  styles were checked on screenshots from headless Chromium.
+- Tokens used: not recorded.
+
+## Commands
 
 ```sh
 pnpm install
 pnpm dev      # http://localhost:5173/
-pnpm build
+pnpm build    # typecheck and build to dist/
 ```
+
+`?style=anime|verse|toon`, `?draft=tiny|mid|frontier`, `?level=promenade|oldtown|canals|endless` and `?auto` (a scripted rider, used for the
+preview picture) work as URL parameters.
